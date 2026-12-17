@@ -2,7 +2,15 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
-  getUsers() {
-    return ['Alice', 'Bob', 'Charlie'];
+  private users: any[] = [];
+
+  createUser(user: any) {
+    this.users.push(user);
+
+    return {
+      success: true,
+      message: 'User created successfully',
+      data: user,
+    };
   }
 }

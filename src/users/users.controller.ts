@@ -1,27 +1,12 @@
-import { Body, Controller, Get, HttpCode, Post, Query } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 
 @Controller('users')
 export class UsersController {
-  constructor(private usersService: UsersService) {}
+  constructor(private readonly userService: UsersService) {}
 
-  @Get()
-  getUsers(@Query('page') page: string, @Query('limit') limit: string) {
-    return {
-      page,
-      limit,
-    };
-  }
-
-  @Post('create')
-  @HttpCode(201)
+  @Post()
   createUser(@Body() body: any) {
-    return {
-      success: true,
-      message: 'User created successfully',
-      data: {
-        body,
-      },
-    };
+    return this.userService.createUser(body);
   }
 }
