@@ -47,4 +47,24 @@ export class UsersService {
       data: this.users[index],
     };
   }
+
+  deleteUser(id: number) {
+    const index = this.users.findIndex((user) => user.id === id);
+
+    if (index === -1) {
+      return {
+        success: false,
+        message: 'User not found',
+      };
+    }
+
+    const deleteUsr = this.users[index];
+    this.users.splice(index, 1);
+
+    return {
+      success: true,
+      message: 'User deleted successfully',
+      data: deleteUsr,
+    };
+  }
 }
