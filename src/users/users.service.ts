@@ -26,4 +26,25 @@ export class UsersService {
   getUserById(id: number) {
     return this.users.find((user) => user.id === id);
   }
+
+  updateUser(id: number, updateUser: any) {
+    const index = this.users.findIndex((user) => user.id === id);
+
+    if (index === -1) {
+      return {
+        message: 'User not found!',
+      };
+    }
+
+    this.users[index] = {
+      id,
+      ...updateUser,
+    };
+
+    return {
+      success: true,
+      message: 'User updated successfully',
+      data: this.users[index],
+    };
+  }
 }
